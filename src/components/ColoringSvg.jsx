@@ -10,7 +10,7 @@ export function ColoringSvg({ id, width = "100%", height = "100%", className = "
         style={{ width, height, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}
       >
         <img 
-          src={`/images/${id}.png`} 
+          src={`./images/${id}.png`} 
           alt="" 
           onError={() => setImgError(true)}
           style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block' }}
