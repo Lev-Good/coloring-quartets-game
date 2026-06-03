@@ -1,0 +1,728 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=Varela+Round&display=swap');
+
+:root {
+  --primary-pink: #ff758f;
+  --primary-purple: #c084fc;
+  --bg-gradient: linear-gradient(135deg, #fff5f6 0%, #faf5ff 100%);
+  --card-shadow: 0 10px 25px rgba(255, 117, 143, 0.1);
+  --hover-shadow: 0 15px 35px rgba(255, 117, 143, 0.2);
+  --text-dark: #2d2a2e;
+  --text-muted: #6b6375;
+  --border-light: #f3f4f6;
+  --font-kids: 'Varela Round', 'Rubik', sans-serif;
+  --font-text: 'Rubik', sans-serif;
+  --card-width: 6.5cm;
+  --card-height: 9.5cm;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-gradient);
+  font-family: var(--font-text);
+  color: var(--text-dark);
+  direction: rtl;
+  min-height: 100vh;
+}
+
+/* App Header & Hero Section */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 30px;
+  border-radius: 24px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(255, 117, 143, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.logo-icon {
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.app-header h1 {
+  font-family: var(--font-kids);
+  font-size: 2.8rem;
+  color: #ff5c7d;
+  margin: 0 0 12px 0;
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.app-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 20px auto;
+  line-height: 1.6;
+}
+
+/* Instructions Banner */
+.instructions-banner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 2px dashed rgba(255, 117, 143, 0.15);
+}
+
+.step-card {
+  background: white;
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+  transition: transform 0.2s;
+  border: 1px solid #f9fafb;
+}
+
+.step-card:hover {
+  transform: translateY(-3px);
+}
+
+.step-num {
+  width: 32px;
+  height: 32px;
+  background: var(--primary-pink);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-kids);
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin: 0 auto 12px auto;
+}
+
+.step-text h3 {
+  font-size: 1rem;
+  margin: 0 0 6px 0;
+  color: #ff5c7d;
+  font-family: var(--font-kids);
+}
+
+.step-text p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* View Switcher Tabs */
+.view-mode-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  background: rgba(255, 255, 255, 0.5);
+  padding: 8px;
+  border-radius: 50px;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid rgba(255, 117, 143, 0.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-family: var(--font-kids);
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-btn:hover {
+  color: var(--primary-pink);
+  background: rgba(255, 117, 143, 0.05);
+}
+
+.tab-btn.active {
+  color: white;
+  background: var(--primary-pink);
+  box-shadow: 0 4px 12px rgba(255, 117, 143, 0.2);
+}
+
+/* Print controls panel */
+.controls-panel {
+  background: white;
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border: 1px solid rgba(255, 117, 143, 0.1);
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.slider-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.slider-group input[type="range"] {
+  accent-color: var(--primary-pink);
+  width: 150px;
+  cursor: pointer;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-group input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary-pink);
+  cursor: pointer;
+}
+
+.btn-group {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  background: var(--primary-pink);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-family: var(--font-kids);
+  font-size: 1.05rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 4px 15px rgba(255, 117, 143, 0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 117, 143, 0.4);
+}
+
+.btn-secondary {
+  background: #c084fc;
+  box-shadow: 0 4px 15px rgba(192, 132, 252, 0.3);
+}
+
+.btn-secondary:hover {
+  box-shadow: 0 6px 20px rgba(192, 132, 252, 0.4);
+}
+
+/* Card Preview Section */
+.topics-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.topic-section {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid #f3f4f6;
+  position: relative;
+  overflow: hidden;
+}
+
+.topic-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--topic-color, var(--primary-pink));
+}
+
+.topic-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  border-bottom: 2px dashed #f3f4f6;
+  padding-bottom: 12px;
+}
+
+.topic-title {
+  font-family: var(--font-kids);
+  font-size: 1.6rem;
+  color: var(--text-dark);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topic-badge {
+  background: var(--bg-light, #fff5f6);
+  color: var(--topic-color, var(--primary-pink));
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  border: 1px solid rgba(255, 117, 143, 0.1);
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+  justify-items: center;
+}
+
+/* Double-sided card animation wrapper */
+.card-flip-container {
+  perspective: 1000px;
+  width: var(--card-width);
+  height: var(--card-height);
+  cursor: pointer;
+}
+
+.card-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.card-flip-container.flipped .card-flip-inner {
+  transform: rotateY(180deg);
+}
+
+/* Card layout structure */
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  box-sizing: border-box;
+  background: white;
+}
+
+/* Card Front Styling */
+.card-front {
+  border: 2px solid var(--topic-color, var(--primary-pink));
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.card-header {
+  border-bottom: 1.5px solid var(--border-light);
+  padding-bottom: 6px;
+  text-align: center;
+  background: var(--bg-light);
+  border-radius: 8px 8px 0 0;
+  padding-top: 4px;
+}
+
+.card-topic-name {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+  font-weight: 500;
+}
+
+.card-title {
+  font-family: var(--font-kids);
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Custom inline text input for editing */
+.editable-text {
+  cursor: text;
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background 0.2s;
+  max-width: 95%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.editable-text:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.editable-input {
+  width: 90%;
+  border: 1px solid var(--primary-pink);
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: center;
+  direction: rtl;
+  outline: none;
+}
+
+/* Large Main Image Area */
+.card-main-image-area {
+  flex-grow: 1;
+  margin: 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed #e5e7eb;
+  border-radius: 10px;
+  background: #fafafa;
+  overflow: hidden;
+  position: relative;
+  height: 120px;
+}
+
+.coloring-image-container img {
+  max-width: 100%;
+  max-height: 100%;
+  filter: contrast(1.1) brightness(1.02); /* Make line art stand out */
+}
+
+/* Bottom 3 Other cards list styling */
+.card-bottom-list {
+  border-top: 1.5px solid var(--border-light);
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.other-card-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: #4b5563;
+  text-align: right;
+  line-height: 1.2;
+}
+
+.other-card-thumb {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: white;
+  flex-shrink: 0;
+}
+
+.other-card-thumb svg,
+.other-card-thumb img {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+.other-card-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-grow: 1;
+  font-weight: 500;
+}
+
+/* Card Back Styling */
+.card-back {
+  border: 2px solid #e5e7eb;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Premium Card back pattern */
+.card-back-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.08;
+  background-color: #ff758f;
+  background-image: radial-gradient(circle at 50% 50%, #000 10%, transparent 20%),
+                    radial-gradient(circle at 0% 0%, #000 5%, transparent 10%),
+                    radial-gradient(circle at 100% 0%, #000 5%, transparent 10%),
+                    radial-gradient(circle at 100% 100%, #000 5%, transparent 10%),
+                    radial-gradient(circle at 0% 100%, #000 5%, transparent 10%);
+  background-size: 15px 15px;
+}
+
+.card-back-logo {
+  z-index: 2;
+  font-size: 2.2rem;
+  margin-bottom: 8px;
+}
+
+.card-back-text {
+  z-index: 2;
+  font-family: var(--font-kids);
+  font-size: 1.15rem;
+  color: #ff5c7d;
+  font-weight: bold;
+  text-shadow: 0 1px 2px white;
+}
+
+.card-back-sub {
+  z-index: 2;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Cutting border option toggle */
+.card-front.dashed-border {
+  border-style: dashed;
+}
+
+/* Printable storage box layout on screen */
+.printable-box-view {
+  display: none;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.box-svg-wrapper {
+  margin: 20px auto;
+  display: flex;
+  justify-content: center;
+}
+
+/* Footer Section */
+.app-footer {
+  text-align: center;
+  padding: 40px 0;
+  margin-top: 60px;
+  border-top: 1px solid rgba(255, 117, 143, 0.15);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.app-footer p {
+  margin: 4px 0;
+}
+
+.heart-icon {
+  color: #ff5c7d;
+  display: inline-block;
+  animation: beat 1.5s ease infinite;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.1); }
+  60% { transform: scale(1); }
+}
+
+/* -------------------------------------------------------------
+   PRINT MEDIA STYLES - Optimized for high quality A4 printout
+------------------------------------------------------------- */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Hide all interactive web elements */
+  .app-header, 
+  .controls-panel, 
+  .topic-header,
+  .app-footer,
+  .btn,
+  .btn-group,
+  .instructions-banner,
+  .view-mode-tabs,
+  .topic-section::before,
+  .box-instructions {
+    display: none !important;
+  }
+
+  /* Reset layout constraints for paper */
+  .app-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .topic-section {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
+  /* Force pure white background on cards for coloring */
+  .card-front, .card-back {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Front cover print border */
+  .card-front {
+    border: 1px dashed #6b7280 !important; /* Force nice dashed cut border on paper */
+  }
+
+  /* Layout grid for printing - exactly 6 cards per A4 page (2x3 grid) */
+  .cards-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, var(--card-width)) !important;
+    gap: 0.8cm !important;
+    justify-content: center !important;
+    align-content: start !important;
+    page-break-after: always !important;
+    break-after: always !important;
+  }
+
+  .card-flip-container {
+    width: var(--card-width) !important;
+    height: var(--card-height) !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin: 0 !important;
+  }
+
+  /* Handle printing card backs pattern */
+  .card-back {
+    border: 1px dashed #6b7280 !important;
+  }
+
+  .card-back-pattern {
+    opacity: 0.15 !important; /* Make it slightly more visible on print */
+  }
+
+  /* Avoid splitting a card row across pages */
+  .card-flip-container {
+    break-inside: avoid-page !important;
+  }
+
+  /* -----------------------------------------------
+     CRITICAL PRINT BUG FIXES FOR DOUBLE-SIDED CARDS
+  ------------------------------------------------ */
+  /* If printing fronts, hide the back cover completely to prevent overlay bugs */
+  body:not(.print-backs-mode) .card-back {
+    display: none !important;
+  }
+
+  /* If printing backs, hide the front cover completely and reset back cover rotation */
+  body.print-backs-mode .card-front {
+    display: none !important;
+  }
+  
+  body.print-backs-mode .card-back {
+    transform: none !important;
+    position: relative !important;
+  }
+
+  /* Disable all 3D transitions and transforms during printing */
+  .card-flip-inner {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  /* -----------------------------------------------
+     BOX PRINTING LAYOUT RULES
+  ------------------------------------------------ */
+  body.print-box-mode {
+    display: block !important;
+  }
+
+  body.print-box-mode .topics-container {
+    display: none !important;
+  }
+
+  body.print-box-mode .printable-box-view {
+    display: block !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+  }
+
+  body.print-box-mode .box-svg-wrapper {
+    margin: 0 !important;
+  }
+
+  body.print-box-mode .box-net-svg {
+    width: 210mm !important;
+    height: 297mm !important;
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 auto !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
